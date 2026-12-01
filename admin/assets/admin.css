@@ -1,0 +1,106 @@
+.wp-cron-doctor {
+	--cd-ok: #00a32a;
+	--cd-warning: #dba617;
+	--cd-critical: #d63638;
+	--cd-info: #2271b1;
+	--cd-neutral: #787c82;
+	--cd-border: #dcdcde;
+	--cd-surface: #fff;
+	--cd-muted: #50575e;
+}
+.wp-cron-doctor-heading { margin: 28px 0 10px; font-size: 16px; }
+.wp-cron-doctor h3 { margin: 22px 0 8px; }
+.wp-cron-doctor .notice.inline { margin: 14px 0; }
+
+/* Status banner */
+.wp-cron-doctor-status { display: flex; align-items: center; gap: 20px; margin: 20px 0; padding: 18px 22px; background: var(--cd-surface); border: 1px solid var(--cd-border); border-left: 4px solid var(--cd-info); border-radius: 4px; box-shadow: 0 1px 1px rgba(0, 0, 0, .04); }
+.wp-cron-doctor-status.status-ok { border-left-color: var(--cd-ok); }
+.wp-cron-doctor-status.status-warning { border-left-color: var(--cd-warning); }
+.wp-cron-doctor-status.status-critical { border-left-color: var(--cd-critical); }
+.wp-cron-doctor-status__text { flex: 1; min-width: 0; }
+.wp-cron-doctor-status__text h2 { margin: 0 0 4px; padding: 0; font-size: 20px; }
+.wp-cron-doctor-status__text p { margin: 0; color: var(--cd-muted); }
+.wp-cron-doctor-error { margin-top: 6px !important; color: var(--cd-critical) !important; font-weight: 600; }
+#wp-cron-doctor-refresh { display: inline-flex; align-items: center; gap: 4px; }
+#wp-cron-doctor-refresh .dashicons { width: 18px; height: 18px; font-size: 18px; }
+#wp-cron-doctor-refresh.is-busy .dashicons { animation: wp-cron-doctor-spin 1s linear infinite; }
+@keyframes wp-cron-doctor-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #wp-cron-doctor-refresh.is-busy .dashicons { animation: none; } }
+
+/* Health score ring */
+.wp-cron-doctor-score {
+	--cd-ring: var(--cd-ok);
+	flex: none; position: relative; width: 76px; height: 76px; border-radius: 50%;
+	background: conic-gradient(var(--cd-ring) calc(var(--cd-score) * 1%), #e6e7e8 0);
+	display: grid; place-items: center;
+}
+.wp-cron-doctor-score::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--cd-surface); }
+.wp-cron-doctor-score span { position: relative; font-size: 22px; font-weight: 700; color: #1d2327; }
+.status-warning .wp-cron-doctor-score { --cd-ring: var(--cd-warning); }
+.status-critical .wp-cron-doctor-score { --cd-ring: var(--cd-critical); }
+
+/* Summary cards */
+.wp-cron-doctor-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 8px; }
+.wp-cron-doctor-card { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--cd-surface); border: 1px solid var(--cd-border); border-top: 3px solid var(--cd-neutral); border-radius: 4px; }
+.wp-cron-doctor-card.is-ok { border-top-color: var(--cd-ok); }
+.wp-cron-doctor-card.is-warning { border-top-color: var(--cd-warning); }
+.wp-cron-doctor-card.is-critical { border-top-color: var(--cd-critical); }
+.wp-cron-doctor-card__label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #646970; }
+.wp-cron-doctor-card__value { font-size: 17px; line-height: 1.3; color: #1d2327; }
+
+/* Badges (always paired with text, never colour alone) */
+.wp-cron-doctor-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .04em; line-height: 1.6; white-space: nowrap; vertical-align: middle; background: #f0f0f1; color: var(--cd-muted); }
+.wp-cron-doctor-badge.is-ok { background: #edfaef; color: #00692a; }
+.wp-cron-doctor-badge.is-warning { background: #fcf9e8; color: #6e4e00; }
+.wp-cron-doctor-badge.is-critical { background: #fcf0f1; color: #8a1f20; }
+.wp-cron-doctor-badge.is-info { background: #f0f6fc; color: #0a4b78; }
+.wp-cron-doctor-events .wp-cron-doctor-badge { margin-left: 6px; font-size: 10px; padding: 0 8px; }
+
+/* Tables */
+.wp-cron-doctor table.widefat td, .wp-cron-doctor table.widefat th { vertical-align: top; }
+.wp-cron-doctor .col-severity { width: 110px; }
+.wp-cron-doctor .col-actions { width: 230px; }
+.wp-cron-doctor table.widefat code { background: transparent; padding: 0; }
+.wp-cron-doctor-inline-form { display: flex; flex-wrap: wrap; gap: 4px; }
+.wp-cron-doctor-kv th { width: 260px; font-weight: 600; }
+.wp-cron-doctor-search { float: right; margin: -4px 0 10px; }
+.wp-cron-doctor .subsubsub { margin-bottom: 10px; }
+
+/* Empty state */
+.wp-cron-doctor-empty { max-width: 560px; margin: 30px 0; padding: 28px; text-align: center; background: var(--cd-surface); border: 1px dashed var(--cd-border); border-radius: 4px; color: var(--cd-muted); }
+.wp-cron-doctor-empty .dashicons { width: 36px; height: 36px; font-size: 36px; color: var(--cd-neutral); }
+
+/* History trend strip */
+.wp-cron-doctor-trend { display: flex; gap: 3px; margin: 0 0 14px; padding: 12px; background: var(--cd-surface); border: 1px solid var(--cd-border); border-radius: 4px; }
+.wp-cron-doctor-trend span { flex: 1; height: 22px; border-radius: 2px; background: var(--cd-neutral); }
+.wp-cron-doctor-trend span.is-ok { background: var(--cd-ok); }
+.wp-cron-doctor-trend span.is-warning { background: var(--cd-warning); }
+.wp-cron-doctor-trend span.is-critical { background: var(--cd-critical); }
+
+/* Settings */
+.wp-cron-doctor-settings { max-width: 860px; margin-top: 20px; padding: 4px 20px 12px; background: var(--cd-surface); border: 1px solid var(--cd-border); border-radius: 4px; }
+.wp-cron-doctor-settings > h2 { padding-top: 12px; }
+.wp-cron-doctor-settings p.description { margin-top: 4px; }
+
+/* Server cron snippets */
+.wp-cron-doctor-snippets { display: grid; gap: 12px; margin: 12px 0; max-width: 900px; }
+.wp-cron-doctor-snippet { background: var(--cd-surface); border: 1px solid var(--cd-border); border-radius: 4px; }
+.wp-cron-doctor-snippet__head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--cd-border); }
+.wp-cron-doctor-snippet pre { margin: 0; padding: 12px; overflow-x: auto; background: #1d2327; color: #f0f0f1; border-radius: 0 0 4px 4px; font-size: 13px; }
+
+/* Dashboard widget */
+.wp-cron-doctor-dashboard { padding: 2px 0; }
+.wp-cron-doctor-dashboard .wp-cron-doctor-badge { font-size: 12px; padding: 3px 12px; }
+.wp-cron-doctor-dashboard__score { color: var(--cd-muted); margin-left: 6px; }
+.wp-cron-doctor-dashboard p { margin: 10px 0 0; }
+.wp-cron-doctor-dashboard .wp-cron-doctor-error { color: #d63638; font-weight: 600; }
+
+/* Follow the admin colour scheme for focus accents */
+.wp-cron-doctor .nav-tab-active { border-bottom-color: var(--wp-admin-theme-color, #2271b1); }
+
+@media (max-width: 782px) {
+	.wp-cron-doctor-status { flex-wrap: wrap; }
+	.wp-cron-doctor-status__text { flex-basis: calc(100% - 100px); }
+	.wp-cron-doctor-search { float: none; }
+	.wp-cron-doctor .col-actions { width: auto; }
+}
