@@ -1,4 +1,7 @@
 === 🩺 WP Cron Doctor ===
+
+![WordPress 6.2+](https://img.shields.io/badge/WordPress-6.2%2B-21759B?logo=wordpress&logoColor=white) ![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white) ![GPLv2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg) ![Version 2.0.0](https://img.shields.io/badge/Version-2.0.0-6C5CE7)
+
 Contributors: zaman1100
 Tags: cron, wp-cron, action-scheduler, diagnostics, monitoring
 Requires at least: 6.2
