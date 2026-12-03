@@ -1,4 +1,4 @@
-=== WP Cron Doctor ===
+=== 🩺 WP Cron Doctor ===
 Contributors: zaman1100
 Tags: cron, wp-cron, action-scheduler, diagnostics, monitoring
 Requires at least: 6.2
@@ -8,35 +8,35 @@ Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Know when scheduled tasks stop. WP Cron Doctor checks WP-Cron and Action Scheduler, explains common failures, and gives you practical ways to investigate and fix them.
+**Know when scheduled tasks stop.** WP Cron Doctor checks WP-Cron and Action Scheduler, explains common failures, and gives you practical ways to investigate and fix them.
 
-== Keep WordPress cron in good health ==
+== ✨ Keep WordPress cron in good health ==
 
 Scheduled tasks handle important work behind the scenes: publishing posts, sending emails, processing orders, and running plugin jobs. When cron stalls, the cause can be hard to spot.
 
-WP Cron Doctor gives you a clear health overview, a searchable event browser, execution history, and actionable diagnostics in Tools > Cron Doctor.
+WP Cron Doctor gives you a **clear health overview**, a **searchable event browser**, **execution history**, and actionable diagnostics in **Tools > Cron Doctor**.
 
-= Find the cause =
+= 🔎 Find the cause =
 
-* See a health score and an OK, Warning, or Critical status.
-* Confirm cron is running with the plugin's own hourly event.
-* Get explanations for common loopback failures, including authentication, firewall, DNS, SSL, timeout, and maintenance mode issues.
-* Check whether a server-side cron runner is missing when DISABLE_WP_CRON is enabled.
-* Find overdue, duplicate, orphaned, and invalid scheduled events.
-* See which hooks are failing and which plugin or theme owns them.
-* Review Action Scheduler tasks that are overdue, recently failed, or stuck.
+* **Health score:** See a health score and an OK, Warning, or Critical status.
+* **Proof of life:** Confirm cron is running with the plugin's own hourly event.
+* **Loopback diagnosis:** Get explanations for common loopback failures, including authentication, firewall, DNS, SSL, timeout, and maintenance mode issues.
+* **Server cron check:** Check whether a server-side cron runner is missing when DISABLE_WP_CRON is enabled.
+* **Event cleanup:** Find overdue, duplicate, orphaned, and invalid scheduled events.
+* **Hook ownership:** See which hooks are failing and which plugin or theme owns them.
+* **Action Scheduler:** Review tasks that are overdue, recently failed, or stuck.
 
-= Investigate and take action =
+= 🛠️ Investigate and take action =
 
 * Browse, search, and filter scheduled events.
 * Run an event now, delete an event, or review orphaned events before cleanup.
 * Track hook duration, memory use, and failures in the execution log.
 * Use the server cron assistant for copy-ready crontab and wp-config examples.
 * Download a support report that excludes configured secrets and event arguments.
-* Run checks from WP-CLI: wp cron-doctor status, wp cron-doctor check, wp cron-doctor events, wp cron-doctor clean, and wp cron-doctor report.
+* Run checks from WP-CLI: **wp cron-doctor status**, **wp cron-doctor check**, **wp cron-doctor events**, **wp cron-doctor clean**, and **wp cron-doctor report**.
 * Review multiple sites from the multisite network overview.
 
-= Get notified =
+= 🔔 Get notified =
 
 * Receive email alerts when problems appear, worsen, or recover.
 * Send alerts to a Slack-, Discord-, or other JSON-webhook-compatible endpoint.
@@ -44,13 +44,13 @@ WP Cron Doctor gives you a clear health overview, a searchable event browser, ex
 * Check a token-protected health endpoint that returns HTTP 200 or 503.
 * Get a weekly email digest, Site Health test, dashboard widget, and admin bar indicator.
 
-== Installation ==
+== 🚀 Installation ==
 
-1. Upload the plugin files to /wp-content/plugins/wp-cron-doctor/.
+1. Upload the plugin files to **/wp-content/plugins/wp-cron-doctor/**.
 2. Activate WP Cron Doctor from the Plugins screen.
-3. Open Tools > Cron Doctor to review your site's status.
+3. Open **Tools > Cron Doctor** to review your site's status.
 
-== Frequently Asked Questions ==
+== ❓ Frequently Asked Questions ==
 
 = Does WP Cron Doctor replace WP-Cron? =
 
@@ -72,7 +72,7 @@ The hook has no callback registered in the current request. This can happen afte
 
 Events for hooks without a currently registered callback are removed. Review the list first; a hook that is registered only in a specific context may look orphaned during another request.
 
-== Changelog ==
+== 📋 Changelog ==
 
 = 2.0.0 =
 * Improved cron health checks so the plugin's own loopback request cannot hide a stopped cron.
@@ -89,7 +89,7 @@ Events for hooks without a currently registered callback are removed. Review the
 = 1.0.0 =
 * Initial release.
 
-== Upgrade Notice ==
+== ⬆️ Upgrade Notice ==
 
 = 2.0.0 =
 The daily snapshot is replaced by an hourly check. Your settings are preserved.
