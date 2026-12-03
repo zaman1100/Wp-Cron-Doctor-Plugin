@@ -18,13 +18,13 @@ WP Cron Doctor gives you a **clear health overview**, a **searchable event brows
 
 = 🔎 Find the cause =
 
-* **Health score:** See a health score and an OK, Warning, or Critical status.
-* **Proof of life:** Confirm cron is running with the plugin's own hourly event.
-* **Loopback diagnosis:** Get explanations for common loopback failures, including authentication, firewall, DNS, SSL, timeout, and maintenance mode issues.
-* **Server cron check:** Check whether a server-side cron runner is missing when DISABLE_WP_CRON is enabled.
-* **Event cleanup:** Find overdue, duplicate, orphaned, and invalid scheduled events.
-* **Hook ownership:** See which hooks are failing and which plugin or theme owns them.
-* **Action Scheduler:** Review tasks that are overdue, recently failed, or stuck.
+* See a **health score** and an OK, Warning, or Critical status.
+* Confirm cron is running with the **plugin's own hourly event**.
+* Get explanations for common loopback failures, including authentication, firewall, DNS, SSL, timeout, and maintenance mode issues.
+* Check whether a **server-side cron runner is missing** when DISABLE_WP_CRON is enabled.
+* Find overdue, duplicate, orphaned, and invalid scheduled events.
+* See which hooks are failing and which plugin or theme owns them.
+* Review Action Scheduler tasks that are overdue, recently failed, or stuck.
 
 = 🛠️ Investigate and take action =
 
