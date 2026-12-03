@@ -8,79 +8,83 @@ Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Monitor WordPress cron, find out exactly why it fails, manage scheduled events, and get alerted before tasks silently stop running.
+Know when scheduled tasks stop. WP Cron Doctor checks WP-Cron and Action Scheduler, explains common failures, and gives you practical ways to investigate and fix them.
 
-== Description ==
+== Keep WordPress cron in good health ==
 
-WP Cron Doctor watches WP-Cron and Action Scheduler, explains what is wrong in plain language, and gives you the tools to fix it.
+Scheduled tasks handle important work behind the scenes: publishing posts, sending emails, processing orders, and running plugin jobs. When cron stalls, the cause can be hard to spot.
 
-= Diagnosis =
+WP Cron Doctor gives you a clear health overview, a searchable event browser, execution history, and actionable diagnostics in Tools > Cron Doctor.
 
-* Health score (0-100) and a status of OK, Warning or Critical
-* Proof that cron really runs: the plugin's own hourly event, not a self-inflicted loopback request
-* Loopback failures explained by cause (HTTP auth, firewall, DNS, SSL, timeout, maintenance mode) with a specific fix
-* Detects a missing server cron when DISABLE_WP_CRON is set
-* Overdue events grouped by hook, with the owning plugin
-* Duplicate events, orphaned events, invalid schedules and a bloated cron option
-* Other code that filters or short-circuits cron
-* Action Scheduler: past-due, recent failures and stuck actions, with real counts
+= Find the cause =
 
-= Tools =
+* See a health score and an OK, Warning, or Critical status.
+* Confirm cron is running with the plugin's own hourly event.
+* Get explanations for common loopback failures, including authentication, firewall, DNS, SSL, timeout, and maintenance mode issues.
+* Check whether a server-side cron runner is missing when DISABLE_WP_CRON is enabled.
+* Find overdue, duplicate, orphaned, and invalid scheduled events.
+* See which hooks are failing and which plugin or theme owns them.
+* Review Action Scheduler tasks that are overdue, recently failed, or stuck.
 
-* Events browser: every scheduled event with owner, schedule, next run; search, filter, run now, delete, clean orphans
-* Execution log: duration, memory and result of each hook, and which hook crashed PHP (with the fatal error)
-* Server cron setup assistant with copy-paste crontab and wp-config lines
-* Support report download (no secrets, no event arguments)
-* WP-CLI: `wp cron-doctor status | check | events | clean | report`
-* Multisite network overview
+= Investigate and take action =
 
-= Alerts and monitoring =
+* Browse, search, and filter scheduled events.
+* Run an event now, delete an event, or review orphaned events before cleanup.
+* Track hook duration, memory use, and failures in the execution log.
+* Use the server cron assistant for copy-ready crontab and wp-config examples.
+* Download a support report that excludes configured secrets and event arguments.
+* Run checks from WP-CLI: wp cron-doctor status, wp cron-doctor check, wp cron-doctor events, wp cron-doctor clean, and wp cron-doctor report.
+* Review multiple sites from the multisite network overview.
 
-* State-based alerts: problem appears, new problem, reminder, recovery
-* Email (several recipients) and Slack/Discord-compatible webhook
-* Heartbeat ping for dead-man's-switch services (Healthchecks.io, Uptime Kuma)
-* Token-protected health endpoint for uptime monitors (HTTP 200 / 503)
-* The monitor notices when it has gone stale, because a dead cron also silences a cron-based monitor
-* Weekly digest, Site Health test, dashboard widget and admin bar indicator
+= Get notified =
+
+* Receive email alerts when problems appear, worsen, or recover.
+* Send alerts to a Slack-, Discord-, or other JSON-webhook-compatible endpoint.
+* Configure a heartbeat ping for services such as Healthchecks.io or Uptime Kuma.
+* Check a token-protected health endpoint that returns HTTP 200 or 503.
+* Get a weekly email digest, Site Health test, dashboard widget, and admin bar indicator.
 
 == Installation ==
 
-1. Upload the plugin to `/wp-content/plugins/wp-cron-doctor/`.
-2. Activate the plugin through the Plugins screen.
-3. Open Tools > Cron Doctor.
+1. Upload the plugin files to /wp-content/plugins/wp-cron-doctor/.
+2. Activate WP Cron Doctor from the Plugins screen.
+3. Open Tools > Cron Doctor to review your site's status.
 
 == Frequently Asked Questions ==
 
-= Does the plugin replace wp-cron? =
+= Does WP Cron Doctor replace WP-Cron? =
 
-No. Cron Doctor diagnoses cron execution and can recommend a server-side runner.
+No. It monitors and diagnoses scheduled tasks. It can help you configure a server-side runner, but it does not replace WordPress cron.
 
-= Will it slow down my site? =
+= Does it run a loopback request on every page load? =
 
-No. Front-end requests only run a tiny shutdown check. The execution log is attached only inside real cron requests and only for hooks that are due. The full diagnosis is stored without autoload.
+No. The loopback check is cached, and normal front-end requests perform only a lightweight shutdown check. The full diagnosis is stored without autoloading it on every request.
 
-= What does the execution log store? =
+= What information does the execution log keep? =
 
-Hook name, duration, memory delta and result, for the last 300 runs. Event arguments are never logged and are hidden in the admin by default.
+It keeps the hook name, duration, memory change, result, and a short fatal-error message when available. It retains up to 300 runs. Event arguments are not logged, and are hidden in the admin by default because they can contain personal data.
 
-= Why would an event show as "no callback"? =
+= Why does an event show as having no callback? =
 
-Its hook has no code attached in the current request. Usually a plugin was removed, but hooks registered only in some contexts can look orphaned, so review before deleting.
+The hook has no callback registered in the current request. This can happen after a plugin is removed, but some callbacks are registered only in specific contexts. Review an event before deleting it.
+
+= What happens when I clean orphaned events? =
+
+Events for hooks without a currently registered callback are removed. Review the list first; a hook that is registered only in a specific context may look orphaned during another request.
 
 == Changelog ==
 
 = 2.0.0 =
-* Fixed: the plugin's own loopback request refreshed the cron heartbeat, hiding a stopped cron. Proof of life is now the plugin's own hourly event.
-* Fixed: DISABLE_WP_CRON was a permanent warning even with a working server cron; a missing server cron is now detected properly.
-* Fixed: Action Scheduler counts were capped at 100 and counted old failures forever; now real counts over 7 days, plus stuck actions.
-* Fixed: manual refreshes filled the history; history now records changes and one point per day.
-* Fixed: the monitor depended on the thing it monitors; it now flags itself as stale and re-checks from the admin.
-* Fixed: "Settings saved" was not shown; the stuck-lock advice was wrong (WordPress ignores stale locks).
-* Improved: alerts are state based with recovery messages; loopback errors are classified; the diagnosis state is no longer autoloaded; plugin events are checked only on its own screens.
-* New: Events browser, execution log with crash attribution, health score, Tools tab with server cron assistant, support report, WP-CLI commands, health endpoint, heartbeat ping, webhook alerts, extra recipients, admin bar indicator, multisite overview, developer hooks.
+* Improved cron health checks so the plugin's own loopback request cannot hide a stopped cron.
+* Detects when DISABLE_WP_CRON is enabled but no server-side runner is processing events.
+* Corrected Action Scheduler counts and added stuck-action reporting.
+* Prevented manual refreshes from filling the history; history now records changes and periodic snapshots.
+* Detects when the monitor itself has gone stale and can re-check from the admin.
+* Added the events browser, execution log with crash attribution, health score, server cron assistant, support report, WP-CLI commands, health endpoint, heartbeat ping, webhook alerts, additional email recipients, admin bar indicator, multisite overview, and developer hooks.
+* Improved alert recovery messages, loopback error classification, settings feedback, and storage of diagnostic state.
 
 = 1.1.0 =
-* New: "WP-Cron has not executed" finding, summary cards, redesigned History, read-only dashboard widget.
+* Added a finding for WP-Cron that has not executed, summary cards, redesigned history, and a read-only dashboard widget.
 
 = 1.0.0 =
 * Initial release.
@@ -88,4 +92,4 @@ Its hook has no code attached in the current request. Usually a plugin was remov
 == Upgrade Notice ==
 
 = 2.0.0 =
-Major update. The daily snapshot is replaced by an hourly check; settings are kept.
+The daily snapshot is replaced by an hourly check. Your settings are preserved.
